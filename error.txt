@@ -1,0 +1,38 @@
+1
+missing next() in request logger middleware
+
+
+2
+otp is generated not printing OTP in log 
+
+3
+end point was session from 
+ 
+header.authorization
+but  session was store in cookie
+
+and call
+app.use(cookieParser())
+
+
+4
+session expiry check in opt varififacion but not during token genration
+
+if (date.now()) > session.experiesat)
+
+issuing JWT for expired sessions.
+Improves security.
+
+5
+
+authMiddleware missing next()
+
+
+6
+Token  extracted using string replace
+More robust and prevents malformed header issues
+
+
+postman collection 
+
+https://web.postman.co/workspace/My-Workspace~e552cbc4-ae57-4707-8e39-276d34355d9e/collection/23047579-fe1355f6-8f83-4d4d-990b-37ed5fea5578?action=share&source=copy-link&creator=23047579

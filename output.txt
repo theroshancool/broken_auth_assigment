@@ -1,0 +1,72 @@
+GET - http://localhost:3000
+
+{
+    "challenge": "Complete the Authentication Flow",
+    "instruction": "Complete the authentication flow and obtain a valid access token."
+}
+
+
+POST - http://localhost:3000/auth/login
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+
+output 
+
+{
+    "message": "OTP sent",
+    "loginSessionId": "yx1yxd"
+}
+
+OTP in comsole -  [OTP] Session yx1yxd generated, otp: 671118 
+
+
+
+POST - http://localhost:3000/auth/verify-otp
+
+{
+  "loginSessionId": "yx1yxd",
+  "otp": "671118"
+}
+
+output
+
+{
+    "message": "OTP verified",
+    "sessionId": "yx1yxd"
+}
+
+
+
+POST - http://localhost:3000/auth/token
+
+output 
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJzZXNzaW9uSWQiOiJ5eDF5eGQiLCJpYXQiOjE3NzA5NjU3ODgsImV4cCI6MTc3MDk2NjY4OH0.RiCnH3OhVrL4QKuNEnepArGr5vWGzGpV0xt_EekxheI",
+    "expires_in": 900
+}
+
+GET - http://localhost:3000/protected
+
+authorization - 
+headder beartoke 
+
+output 
+{
+    "message": "Access granted",
+    "user": {
+        "email": "test@example.com",
+        "sessionId": "yx1yxd",
+        "iat": 1770965788,
+        "exp": 1770966688
+    },
+    "success_flag": "FLAG-dGVzdEBleGFtcGxlLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
+
+
+
+postman collection 
+
+https://web.postman.co/workspace/My-Workspace~e552cbc4-ae57-4707-8e39-276d34355d9e/collection/23047579-fe1355f6-8f83-4d4d-990b-37ed5fea5578?action=share&source=copy-link&creator=23047579
